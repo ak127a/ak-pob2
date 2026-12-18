@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PoB2 Coach — Path of Exile 2 Build Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19c4-1 8-4 11-8l3-6-6 3c-4 3-7 7-8 11Z"/>
+            <path d="M5 19l4-4"/>
+            <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">PoB2 Coach</div>
+          <div class="brand-sub">Path of Exile 2 · build assistant</div>
+        </div>
+      </div>
+
+      <div class="side-scroll">
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><span class="dot amber"></span> Character</div>
+            <div class="panel-actions">
+              <button id="syncCharsBtn" class="icon-btn" title="Sync character list from GGG" aria-label="Sync character list">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 12a5 5 0 0 0-8-4"/><path d="M22 7v5h-5"/></svg>
+              </button>
+              <button id="refreshCharBtn" class="icon-btn" title="Refresh selected character snapshot" aria-label="Refresh character">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <select id="charSelect" class="select"></select>
+          <div id="charMeta" class="meta-grid"></div>
+          <div id="charSnapshotInfo" class="mini-note"></div>
+          <button id="viewCharBtn" class="ghost-btn wide" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            Inspect gear &amp; gems
+          </button>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><span class="dot blue"></span> Build Guide</div>
+            <div class="panel-actions">
+              <button id="viewGuideBtn" class="icon-btn" title="View selected build guide" aria-label="View build guide">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </button>
+              <button id="importGuideBtn" class="icon-btn" title="Import / learn a new build guide" aria-label="Import build guide">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
+          <select id="guideSelect" class="select"></select>
+          <div id="guideMeta" class="mini-note"></div>
+          <button id="importGuideWideBtn" class="ghost-btn wide" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Import / learn new guide
+          </button>
+        </section>
+
+        <section class="panel voice-card">
+          <div class="panel-head">
+            <div class="panel-title"><span class="dot green"></span> Brain &amp; Voice</div>
+            <button id="refreshModelsBtn" class="icon-btn" title="Refresh OpenCode model list" aria-label="Refresh OpenCode models">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </button>
+          </div>
+          <label class="field-mini" for="modelSelect">
+            <span>OpenCode Model</span>
+            <select id="modelSelect" class="select select-sm"></select>
+          </label>
+          <div class="voice-row"><span>Ears</span><span class="pill">Voxtype · local Whisper</span></div>
+          <div class="voice-row"><span>Mouth</span><span class="pill">Piper · local neural TTS</span></div>
+          <div class="voice-row">
+            <span>Voice speed</span>
+            <select id="voiceSpeedSelect" class="select select-xs" aria-label="Voice speaking speed">
+              <option value="1.0">1.0×</option>
+              <option value="1.15">1.15×</option>
+              <option value="1.25" selected>1.25× (Fast)</option>
+              <option value="1.35">1.35×</option>
+              <option value="1.5">1.5×</option>
+            </select>
+          </div>
+          <label class="toggle-row" for="autoSpeakToggle">
+            <span>Auto-speak typed replies</span>
+            <input id="autoSpeakToggle" type="checkbox">
+            <span class="switch"></span>
+          </label>
+        </section>
+      </div>
+
+      <div class="sidebar-foot">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="footStatus">Connecting…</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="chatHeading">Ice Shot Deadeye Leveling</h1>
+          <div id="chatSubheading" class="subheading">Select a character and build guide</div>
+        </div>
+        <div class="topbar-actions">
+          <button id="newChatBtn" class="ghost-btn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            New chat
+          </button>
+        </div>
+      </header>
+
+      <section class="chat-wrap">
+        <div id="chatScroll" class="chat-scroll">
+          <div id="welcome" class="welcome">
+            <div class="welcome-orb">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 19c4-1 8-4 11-8l3-6-6 3c-4 3-7 7-8 11Z"/>
+                <path d="M5 19l4-4"/>
+                <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <h2>Your Path of Exile 2 coach</h2>
+            <p>Knows your selected build guide and your latest character snapshot. Ask about gear, gems, passive tree, leveling swaps, boss fights — or hold the mic and talk.</p>
+            <div class="suggestions" id="suggestions">
+              <button class="suggestion" data-q="What should I upgrade next on my character?">What should I upgrade next?</button>
+              <button class="suggestion" data-q="Compare my gems and links to the guide's current level bracket. What is missing or wrong?">Check my gems vs guide</button>
+              <button class="suggestion" data-q="Why does the guide take the shock/lightning nodes after level 42?">Why shock nodes after 42?</button>
+              <button class="suggestion" data-q="What Spirit sources am I missing, and should I run Wind Dancer?">Spirit &amp; Wind Dancer</button>
+              <button class="suggestion" data-q="Look at my passive tree counts and gear. What are the biggest defensive and offensive gaps right now?">Biggest gaps right now</button>
+            </div>
+          </div>
+          <div id="messages" class="messages"></div>
+        </div>
+
+        <div class="composer-wrap">
+          <div id="voiceStatusRow" class="voice-status-row">
+            <div class="voice-status-left">
+              <span id="voiceStatus" class="voice-status">Voice chat ready · click mic or press Alt+V</span>
+              <div id="micMeter" class="mic-meter hidden" aria-hidden="true"><div id="micMeterBar" class="mic-meter-bar"></div></div>
+            </div>
+            <div class="voice-status-right">
+              <button id="stopGenBtn" class="tiny-btn danger hidden" type="button">Stop generating</button>
+              <button id="stopAudioBtn" class="tiny-btn hidden" type="button">Stop audio</button>
+            </div>
+          </div>
+          <div class="composer">
+            <textarea id="messageInput" rows="1" placeholder="Ask about your build, gear, gems, tree… (Enter to send, Shift+Enter newline)"></textarea>
+            <button id="micBtn" class="mic-btn" type="button" title="Voice chat (Alt+V) — click to start/stop talking" aria-label="Record voice message">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="2" width="6" height="12" rx="3"/>
+                <path d="M5 10a7 7 0 0 0 14 0"/>
+                <path d="M12 17v4M8 21h8"/>
+              </svg>
+            </button>
+            <button id="sendBtn" class="send-btn" type="button" title="Send" aria-label="Send message">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+          </div>
+          <div class="composer-hint">Voice uses local Whisper (Voxtype) + Piper · Alt+V toggles mic · Character refreshes automatically when stale.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="importTitle">Learn a new build guide</h2>
+          <p class="modal-sub">Import from a URL, paste Markdown/text, or upload a guide file. The agent will use it for chats once saved.</p>
+        </div>
+        <button id="modalCloseBtn" class="icon-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Guide title</span>
+          <input id="importTitleInput" type="text" placeholder="e.g. Ice Shot Deadeye Endgame by Fubgun">
+        </label>
+        <label class="field">
+          <span>Source URL <em>(optional)</em></span>
+          <input id="importUrlInput" type="url" placeholder="https://mobalytics.gg/poe-2/builds/...">
+        </label>
+        <div class="field">
+          <span>Or paste the guide text / Markdown <em>(best for Cloudflare sites like Mobalytics)</em></span>
+          <textarea id="importTextInput" rows="9" placeholder="Paste guide content here..."></textarea>
+        </div>
+        <div class="field file-field">
+          <span>Or upload a text/Markdown file</span>
+          <label class="file-pick">
+            <input id="importFileInput" type="file" accept=".md,.txt,.markdown,text/plain,text/markdown">
+            <span id="importFileName">Choose file…</span>
+          </label>
+        </div>
+        <div id="importError" class="form-error hidden"></div>
+      </div>
+      <div class="modal-foot">
+        <button id="importCancelBtn" class="ghost-btn" type="button">Cancel</button>
+        <button id="importSubmitBtn" class="primary-btn" type="button">
+          <span class="btn-label">Learn guide</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="viewerBackdrop" class="modal-backdrop hidden">
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="viewerTitle">Inspector</h2>
+          <p id="viewerSub" class="modal-sub"></p>
+        </div>
+        <button id="viewerCloseBtn" class="icon-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body viewer-body">
+        <div id="viewerContent" class="md"></div>
+      </div>
+      <div class="modal-foot viewer-foot">
+        <button id="viewerDeleteBtn" class="ghost-btn danger-btn hidden" type="button">Delete guide</button>
+        <div class="viewer-foot-right">
+          <button id="viewerCopyBtn" class="ghost-btn" type="button">Copy Markdown</button>
+          <button id="viewerDoneBtn" class="primary-btn" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

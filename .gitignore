@@ -1,0 +1,8 @@
+snapshots/
+context/
+.venv/
+voices/*.onnx
+voices/*.onnx.json
+__pycache__/
+*.pyc
+.DS_Store
